@@ -83,14 +83,14 @@ section {
 #home {
     text-align: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("/images/hc.png");
+    url("images/hc.png");
 }
 #about {
     text-align: center;
     display: flex;
     flex-direction: column;
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("/images/dog.png");
+    url("images/dog.png");
 }
 .cards {
     margin-top: 25vh;
@@ -101,12 +101,12 @@ section {
 #program {
     text-align: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("/images/cat.png");
+    url("images/cat.png");
 }
 #join {
     text-align: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("/images/download.webp");
+    url("images/download.webp");
 }
 #home h1 {
     font-size: 50px;
