@@ -1,0 +1,133 @@
+body {
+    margin: 0;
+    font-family: "Saira", Arial;
+
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color:black;
+    color:white;
+    padding: 10px 25px;
+}
+.Top {
+    margin: 0;
+    font-size: 70px;
+    font-weight: 900;
+    color: rgb(255, 255, 255);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+
+}
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: blue;
+    text-decoration: underline;
+
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 35px;
+    color: rgb(105, 105, 255);
+}
+.logo img {
+    width: 120px;
+    height: auto;
+    
+}
+
+.activity-card {
+    border: 2px solid blue;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    color: rgb(241, 241, 241);
+    background-color:black;
+    text-align: center;
+    line-height: 0.5;
+
+
+}
+.activity-card h2 {
+    margin-top: 10px;
+    font-size: 20px;
+}
+.activity-card p {
+    color: rgba(255, 255, 255, 0.486);
+    font-size: 15px;
+}
+
+section {
+    min-height: 100vh;
+    padding: 20px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+#home {
+    text-align: center;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("/images/hc.png");
+}
+#about {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("/images/dog.png");
+}
+.cards {
+    margin-top: 25vh;
+}
+.cards h2 {
+    font-size: 25px;
+}
+#program {
+    text-align: center;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("/images/cat.png");
+}
+#join {
+    text-align: center;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("/images/download.webp");
+}
+#home h1 {
+    font-size: 50px;
+}
+#home p {
+    font-size: 20px;
+}
+#home h2 {
+    line-height: 1.2;
+    font-size: 60px;
+    margin-top: 150px;
+    margin-bottom: 20px;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+}
+section {
+    scroll-snap-align: start;
+}
+.aboutings {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
