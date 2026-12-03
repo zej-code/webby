@@ -11,6 +11,7 @@ body {
     background-color:black;
     color:white;
     padding: 10px 25px;
+    
 }
 .Top {
     margin: 0;
@@ -83,7 +84,7 @@ section {
 #home {
     text-align: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("images/hc.png");
+    url("images/hcd.jpg");
 }
 #about {
     text-align: center;
@@ -101,18 +102,19 @@ section {
 #program {
     text-align: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("images/cat.png");
+    url("images/dorg.png");
 }
 #join {
     text-align: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url("images/download.webp");
+    url("images/dogeh.png");
 }
 #home h1 {
     font-size: 50px;
+    margin-top: 15vh;
 }
 #home p {
-    font-size: 20px;
+    font-size: 25px;
 }
 #home h2 {
     line-height: 1.2;
@@ -128,6 +130,43 @@ section {
     scroll-snap-align: start;
 }
 .aboutings {
-    font-size: 60px;
+    font-size: 50px;
     margin-bottom: 10px;
+}
+.progs {
+    font-size: 50px;
+}
+.clicks {
+    font-size: 25px;
+}
+.para {
+    line-height: 0.5;
+}
+.info-box {
+    width: 60%;
+    max-width: 900px;
+    height: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color:rgb(19, 19, 68);
+    border: 5px solid black;
+    border-radius: 50px;
+    color: white;
+    text-align: center;
+}
+.home-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 50px;
+    height:50px;
+    border-radius: 70%;
+    background-color: black;
+    color: white;
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid blue;
+    z-index: 100;
 }
