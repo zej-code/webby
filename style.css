@@ -5,16 +5,20 @@ body {
 }
 
 .navbar {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
     background-color:black;
     color:white;
     padding: 10px 25px;
+    position: relative;
     
 }
 .Top {
     margin: 0;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     font-size: 70px;
     font-weight: 900;
     color: rgb(255, 255, 255);
@@ -26,17 +30,60 @@ body {
     gap: 25px;
     margin: 0;
     padding: 0;
+    justify-self: end;
 
 }
 .nav-links a {
     color: white;
     text-decoration: none;
+    position: relative;
+    z-index: 0;
+    padding: 8px 16px;
+    border-radius: 10px;
 }
 
 .nav-links a:hover {
-    color: blue;
-    text-decoration: underline;
+    text-decoration: none;
 
+}
+.nav-links a::after {
+    content: "";
+    z-index: -1;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color:rgb(19, 19, 68);
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+}
+.nav-links a::before {
+    content: "";
+    background: linear-gradient(
+        45deg, 
+        #191970, #0000FF, #00BFFF, #1E90FF,
+        #6495ED, #00FFFF, #7DF9FF, #15f4ee
+    );
+    position: absolute;
+    top:-2px;
+    left: -2px;
+    background-size: 600%;
+    z-index: -1;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    filter: blur(8px);
+    animation: glowing 20s linear infinite;
+    transition: opacity .3s ease-in-out;
+    border-radius: 10px;
+    opacity: 0;
+}
+.nav-links a:hover::before {
+    opacity:1;
+}
+@keyframes glowing {
+    0% {background-position: 0 0;}
+    50% {background-position: 400% 0;}
+    100% {background-position: 0 0;}
 }
 .logo {
     display: flex;
@@ -153,7 +200,12 @@ section {
     border-radius: 50px;
     color: white;
     text-align: center;
+    overflow: hidden;
 }
+.info-box h2 {
+    margin-top: 30px;
+}
+.info-box p:last-child { margin-bottom: 30px;}
 .home-button {
     position: fixed;
     bottom: 25px;
@@ -191,4 +243,114 @@ th,td {
 td ul, td ol {
     margin: 0;
     padding-left: 20px;
+}
+.about-toggle {
+    align-self: center;
+    padding: 10px 25px;
+    font-family: "Saira", Arial;
+    font-size: 20px;
+    color: white;
+    background-color: black;
+    border: 2px solid blue;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.about-toggle:hover {
+    background-color: rgb(19, 19, 68);
+    box-shadow: 0 0 12px blue;
+}
+
+.about-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-15px);
+    transition:
+        grid-template-rows 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.8s;
+}
+
+.about-panel.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+}
+.about-panel.open .info-box {
+    box-shadow: inset 0 0 0 5px black, 0 0 40px rgba(0, 120, 255, 0.35);
+}
+section {
+    position: relative;
+    overflow: hidden;
+}
+section > * {
+    position: relative;
+    z-index: 1;                
+}
+section::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(40% 40% at 20% 30%, rgba(255, 255, 255, 0.10), transparent 70%),
+        radial-gradient(35% 35% at 80% 70%, rgba(255, 255, 255, 0.07), transparent 70%);
+    filter: blur(40px);
+    animation: drift 20s ease-in-out infinite alternate;
+    will-change: transform;
+}
+@keyframes drift {
+    0%   { transform: translate3d(-4%, -3%, 0) scale(1); }
+    100% { transform: translate3d(5%, 5%, 0) scale(1.15); }
+}
+
+
+@media (hover: hover) and (min-width: 900px) {
+    section { background-attachment: fixed; }
+}
+
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.3s, box-shadow 0.3s;   /* keeps the button hover smooth */
+}
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+
+.activity-card {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.activity-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    border-color: #00BFFF;
+    box-shadow: 0 12px 30px rgba(0, 120, 255, 0.45);
+}
+.home-button {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.home-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 15px blue;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
 }
